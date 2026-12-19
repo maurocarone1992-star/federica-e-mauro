@@ -20,6 +20,7 @@
       --text-dark: #3b3a36;
       --text-muted: #6e6c65;
       --border-soft: rgba(122, 135, 90, 0.25);
+      --nav-offset: 120px;
     }
 
     * {
@@ -44,7 +45,7 @@
     /* Sfondo floreale fisso ottimizzato anche per Safari/WebKit */
     .floral-top-left {
       position: fixed;
-      top: 90px;
+      top: calc(env(safe-area-inset-top, 0px) + var(--nav-offset));
       left: 0;
       width: clamp(190px, 40vw, 360px);
       height: auto;
@@ -760,7 +761,7 @@
       <div class="card-panel">
         <h2 class="script-title">Un pensiero per gli sposi</h2>
         <p class="subtitle-text">
-          Se le vecchie e care «buste» ti sanno di antico o hai paura di perderle il giorno del matrimonio, la tecnologia ci viene in soccorso. Queste sono le coordinate per donazioni spontanee, finanziamenti a fondo perduto e tentativi di corruzione:
+          Se le vecchie e care buste ti sanno di antico o hai paura di perderle il giorno del matrimonio, la tecnologia ci viene in soccorso. Queste sono le coordinate per donazioni spontanee, finanziamenti a fondo perduto e tentativi di corruzione:
         </p>
 
         <div class="iban-card">
@@ -932,6 +933,20 @@
         setTimeout(() => { fb.style.display = 'none'; }, 3500);
       });
     }
+
+    /* ==========================================================
+       6. SINCRONIZZAZIONE ALTEZZA BARRA PER FIORI SU SAFARI
+       ========================================================== */
+    function syncFloralTopOffset() {
+      const nav = document.querySelector('header.site-nav');
+      if (!nav) return;
+      const height = Math.ceil(nav.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--nav-offset', (height + 8) + 'px');
+    }
+
+    syncFloralTopOffset();
+    window.addEventListener('load', syncFloralTopOffset);
+    window.addEventListener('resize', syncFloralTopOffset);
   </script>
 </body>
 </html>
